@@ -1,0 +1,49 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw and derived data
+**/data/*
+!**/data/README.md
+!**/data/.gitkeep
+*.csv.gz
+*.parquet
+
+# Models and restricted artifacts
+**/models/*
+!**/models/.gitkeep
+**/artifacts/*
+!**/artifacts/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+
+# Generated outputs
+**/outputs/*
+**/output/*
+**/sessions/*
+**/output_PLT_20x/*
+**/output_rPLT_20x/*
+**/stability_scores_PLT/*
+**/stability_scores_rPLT/*
+!**/.gitkeep
+
+# Reports and logs
+*.docx
+*.log
+*.out
+*.err
+
+# Local OS/editor files
+.DS_Store
+.vscode/
+.idea/
+

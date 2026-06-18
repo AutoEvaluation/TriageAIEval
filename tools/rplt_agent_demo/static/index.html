@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ED Triage Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <h1>ED Triage Agent</h1>
+      </header>
+
+      <section class="chat-card" aria-labelledby="chat-title">
+        <div class="chat-header">
+          <h2 id="chat-title">Chatbot Conversation</h2>
+          <div class="action-row">
+            <button id="restart-button" class="ghost-button" type="button">Restart</button>
+            <button id="finish-button" class="ghost-button" type="button">Finish Now</button>
+          </div>
+        </div>
+
+        <div id="status-pill" class="status-pill">Starting triage session...</div>
+        <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+        <div id="composer" class="composer"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

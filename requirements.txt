@@ -1,0 +1,12 @@
+joblib
+matplotlib
+numpy
+openai
+pandas
+pydantic
+python-docx
+scikit-learn
+scipy
+torch
+transformers
+
