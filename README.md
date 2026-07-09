@@ -1,11 +1,8 @@
 # TriageAIEval
 
-This repository currently releases the AutoEvaluation component for the
-SAFE-Triage manuscript. The uploaded content focuses on our evaluation code and
-release-safe aggregate result summaries.
-
-`LLMEvaluation/` is kept only as a placeholder for collaborator additions. It is
-not populated or documented as part of this upload.
+This repository contains evaluation materials for the SAFE-Triage manuscript.
+Code and prompts concerning the triage AI systems themselves and MIMIC data
+gathering belong in the separate `TriageAIDev` repository.
 
 ## Current Upload
 
@@ -22,9 +19,32 @@ TriageAIEval/
       tables/
       figures/
   LLMEvaluation/
+  evaluation_code_and_prompts.md
   README.md
   requirements.txt
 ```
+
+## Evaluation Code And Prompts
+
+All code and prompt templates used for the scorecard-based evaluation aspects
+are collected in one file:
+
+```text
+evaluation_code_and_prompts.md
+```
+
+This single file includes:
+
+- scorecard-aligned automated metrics
+- LLM-as-judge clinician evaluator prompts
+- LLM-as-judge patient evaluator prompts
+- LLM judge runner code
+- agreement and Spearman correlation utilities
+- final radar plot and heatmap scripts
+
+Restricted inputs such as MIMIC-derived case text, AI outputs,
+clinician-generated references, human ratings, API keys, generated result CSVs,
+and figures are intentionally not included.
 
 ## AutoEvaluation
 
@@ -72,4 +92,5 @@ python scripts/run_20x_rplt_conversation_pipeline.py --repeat-start 1 --repeat-e
 ```
 
 Raw MIMIC-derived data, restricted artifacts, patient-level predictions,
-generated sessions, rendered figures, and logs are not committed.
+clinician reference outputs, human rating spreadsheets, generated sessions,
+rendered figures, and logs are not committed.

@@ -12,7 +12,6 @@ __pycache__/
 
 # Raw and derived data
 **/data/*
-!**/data/README.md
 !**/data/.gitkeep
 *.csv.gz
 *.parquet
@@ -46,4 +45,3 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
-
