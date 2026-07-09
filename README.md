@@ -14,6 +14,7 @@ TriageAIEval/
       evaluation/
       simulation/
       tools/
+      clinician_and_student_eval/
     results/
       manuscript_reported_results.md
       tables/
@@ -60,6 +61,50 @@ These include reference-free metrics such as perplexity, Flesch Reading Ease,
 medical-term density, and word count, plus reference-based metrics such as
 ROUGE, BLEU, METEOR, BERTScore, and compression ratio.
 
+### Clinician and Student Evaluation
+
+`AutoEvaluation/code/clinician_and_student_eval/` contains the analysis workflow used for human evaluation of PLT and rPLT outputs by clinician and student raters.
+
+The full evaluation dataset consisted of four rating groups:
+
+- Clinician PLT ratings
+- Clinician rPLT ratings
+- Student PLT ratings
+- Student rPLT ratings
+
+The example scripts included in this directory demonstrate the workflow using a single evaluation set. The same procedures were applied across all four groups, with only the input rating files differing.
+
+The workflow consists of:
+
+1. **Initial inter-rater agreement**
+   - Exact agreement (1–6 scale)
+   - Exact agreement (collapsed 3-level scale)
+   - Agreement within ±1 point
+   - Disagreement counts (≥2 and ≥3 points)
+
+2. **Consensus adjudication**
+   - Review of substantial disagreements
+   - Assignment of consensus ratings
+   - Creation of final averaged consensus scores
+
+3. **Clinician–student comparison**
+   - Agreement analyses between final clinician and student consensus ratings
+   - Spearman rank correlation
+   - Dimension-level mean score comparisons
+
+Example scripts include:
+
+```text
+AutoEvaluation/code/clinician_and_student_eval/
+  01_clinician_agreement_raw.R
+  02_clinician_consensus_scores.R
+  03_clinician_vs_student_agreement.R
+  04_create_tables.R
+  05_spearman_correlation.R
+```
+
+These scripts are provided as representative examples of the human evaluation workflow used throughout the study.
+
 ## LLM Evaluation
 
 `LLMEvaluation/` contains the final LLM-as-judge prompt documentation. The
@@ -105,7 +150,7 @@ TRIAGE_RPLT_ARTIFACT_ROOT=/path/to/rplt_runtime_artifacts
 ```bash
 python AutoEvaluation/code/evaluation/plt_10k_direct_esi/prepare_cases.py
 python AutoEvaluation/code/evaluation/plt_10k_direct_esi/run_direct_esi_benchmark.py --limit 5
-
+er er
 cd AutoEvaluation/code/simulation/vignette_40_case_20x
 python scripts/run_20x_plt_conversation_pipeline.py --repeat-start 1 --repeat-end 1 --limit 1 --dry-run
 python scripts/run_20x_rplt_conversation_pipeline.py --repeat-start 1 --repeat-end 1 --limit 1 --dry-run
