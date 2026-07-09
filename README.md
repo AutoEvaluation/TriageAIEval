@@ -1,13 +1,11 @@
 # TriageAIEval
 
-This repository contains the code and prompt templates used for the evaluation
-aspects of the SAFE-Triage manuscript, including automated evaluation,
-scorecard-aligned metrics, LLM-as-judge evaluation, agreement analyses, and
+This repository currently releases the AutoEvaluation component for the
+SAFE-Triage manuscript. The uploaded content focuses on our evaluation code and
 release-safe aggregate result summaries.
 
-Code and prompts concerning the triage AI systems themselves, rPLT runtime
-development, PLT/rPLT generation prompts, and MIMIC data gathering belong in the
-separate `TriageAIDev` repository.
+`LLMEvaluation/` is kept only as a placeholder for collaborator additions. It is
+not populated or documented as part of this upload.
 
 ## Current Upload
 
@@ -24,28 +22,13 @@ TriageAIEval/
       tables/
       figures/
   LLMEvaluation/
-    prompts/
-      llm_judge_prompts.md
-  triage_evaluation/
-    auto_metrics/
-    llm_evaluator/
-    analysis/
-  scripts/
-    run_llm_judge_v5_2.py
-    build_figure2_radar_profiles.py
-    build_figure4_spearman_heatmaps.py
-  docs/
-    evaluation_overview.md
-  prompts/
-    llm_judge_prompts.md
   README.md
   requirements.txt
 ```
 
 ## AutoEvaluation
 
-`AutoEvaluation/code/` contains executable workflows and aggregate-result
-summaries for automated evaluation and related manuscript analyses:
+`AutoEvaluation/code/` contains the executable workflows we are releasing:
 
 | Analysis | Code path |
 |---|---|
@@ -61,43 +44,6 @@ Aggregate manuscript-facing results are summarized in:
 ```text
 AutoEvaluation/results/manuscript_reported_results.md
 ```
-
-The scorecard-aligned automated text metrics used for the 40-case evaluation are
-implemented in:
-
-```text
-triage_evaluation/auto_metrics/
-```
-
-These include reference-free metrics such as perplexity, Flesch Reading Ease,
-medical-term density, and word count, plus reference-based metrics such as
-ROUGE, BLEU, METEOR, BERTScore, and compression ratio.
-
-## LLM Evaluation
-
-`LLMEvaluation/` contains the final LLM-as-judge prompt documentation. The
-executable final LLM judge is implemented in:
-
-```text
-triage_evaluation/llm_evaluator/
-scripts/run_llm_judge_v5_2.py
-```
-
-The final clinician and patient evaluator prompts are provided in:
-
-```text
-LLMEvaluation/prompts/llm_judge_prompts.md
-prompts/llm_judge_prompts.md
-```
-
-The LLM judge supports:
-
-- PLT reference-free judging.
-- rPLT reference-free judging.
-- rPLT reference-based judging using combined clinician-generated references.
-
-Reference-based LLM judging was performed only for rPLT because
-clinician-generated reference outputs were created only for rPLT.
 
 ## Setup
 
@@ -126,5 +72,4 @@ python scripts/run_20x_rplt_conversation_pipeline.py --repeat-start 1 --repeat-e
 ```
 
 Raw MIMIC-derived data, restricted artifacts, patient-level predictions,
-clinician reference outputs, human rating spreadsheets, generated sessions,
-rendered figures, and logs are not committed.
+generated sessions, rendered figures, and logs are not committed.
