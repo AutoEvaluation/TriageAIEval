@@ -19,32 +19,16 @@ TriageAIEval/
       tables/
       figures/
   LLMEvaluation/
-  evaluation_code_and_prompts.md
+    prompts/
+      llm_judge_prompts.md
+    code/
+      triage_evaluation/
+      scripts/
+    docs/
+      evaluation_overview.md
   README.md
   requirements.txt
 ```
-
-## Evaluation Code And Prompts
-
-All code and prompt templates used for the scorecard-based evaluation aspects
-are collected in one file:
-
-```text
-evaluation_code_and_prompts.md
-```
-
-This single file includes:
-
-- scorecard-aligned automated metrics
-- LLM-as-judge clinician evaluator prompts
-- LLM-as-judge patient evaluator prompts
-- LLM judge runner code
-- agreement and Spearman correlation utilities
-- final radar plot and heatmap scripts
-
-Restricted inputs such as MIMIC-derived case text, AI outputs,
-clinician-generated references, human ratings, API keys, generated result CSVs,
-and figures are intentionally not included.
 
 ## AutoEvaluation
 
@@ -64,6 +48,42 @@ Aggregate manuscript-facing results are summarized in:
 ```text
 AutoEvaluation/results/manuscript_reported_results.md
 ```
+
+The scorecard-aligned automated text metrics used for the 40-case evaluation are
+implemented in:
+
+```text
+LLMEvaluation/code/triage_evaluation/auto_metrics/
+```
+
+These include reference-free metrics such as perplexity, Flesch Reading Ease,
+medical-term density, and word count, plus reference-based metrics such as
+ROUGE, BLEU, METEOR, BERTScore, and compression ratio.
+
+## LLM Evaluation
+
+`LLMEvaluation/` contains the final LLM-as-judge prompt documentation. The
+executable LLM judge is implemented in:
+
+```text
+LLMEvaluation/code/triage_evaluation/llm_evaluator/
+LLMEvaluation/code/scripts/run_llm_judge_v5_2.py
+```
+
+The final clinician and patient evaluator prompts are provided in:
+
+```text
+LLMEvaluation/prompts/llm_judge_prompts.md
+```
+
+The LLM judge supports:
+
+- PLT reference-free judging.
+- rPLT reference-free judging.
+- rPLT reference-based judging using combined clinician-generated references.
+
+Reference-based LLM judging was performed only for rPLT because
+clinician-generated reference outputs were created only for rPLT.
 
 ## Setup
 
