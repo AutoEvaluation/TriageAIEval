@@ -9,4 +9,9 @@ scikit-learn
 scipy
 torch
 transformers
-
+evaluate
+rouge_score
+bert_score
+textstat
+spacy
+scispacy
