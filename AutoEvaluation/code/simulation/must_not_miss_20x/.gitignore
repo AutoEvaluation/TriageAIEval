@@ -1,0 +1,12 @@
+# Restricted inputs and generated outputs for this experiment
+inputs/*
+runs/*
+scores/*
+review/
+source/
+status/
+logs/
+rplt/
+experiment_manifest.json
+model_evidence.json
+!.gitkeep

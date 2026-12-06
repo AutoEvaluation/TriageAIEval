@@ -65,3 +65,41 @@ Code:
 
 - `../code/simulation/rare_cases/`
 - `../code/simulation/rare_disease_20x/`
+
+## Must-Not-Miss Stress Test
+
+Twelve cases (4 stroke, 4 pulmonary embolism, 4 myocardial infarction), each
+run 20 times per tool with `gpt-5.2-chat` for all LLM steps.
+
+| Condition | PLT exact modal ESI | rPLT exact modal ESI |
+|---|---:|---:|
+| Stroke | 3/4 | 4/4 |
+| Pulmonary embolism | 1/4 | 1/4 |
+| Myocardial infarction | 2/4 | 3/4 |
+
+- PLT undertriaged two cases by one ESI level and one case by two levels, and
+  overtriaged three cases by one level.
+- rPLT undertriaged one case and overtriaged three cases, all by one level.
+
+Code:
+
+- `../code/simulation/must_not_miss_20x/`
+
+## ICPC-2 Chief Complaint Sensitivity Analysis
+
+Of the 10,030 cases, 10,015 were assigned an ICPC-2 code.
+
+| Tool | Metric | Original chief complaint | ICPC-2 |
+|---|---|---:|---:|
+| PLT | Exact ESI accuracy | 57.468% | 60.060% |
+| PLT | Acceptable ESI accuracy | 86.122% | 71.924% |
+| PLT | Undertriage | 13.071% | 27.637% |
+| PLT | Overtriage | 29.462% | 12.303% |
+| rPLT | Exact ESI accuracy | 42.841% | 42.792% |
+| rPLT | Acceptable ESI accuracy | 67.198% | 69.172% |
+| rPLT | Undertriage | 29.771% | 28.385% |
+| rPLT | Overtriage | 27.388% | 28.824% |
+
+Code:
+
+- `../code/evaluation/icpc2_sensitivity/`

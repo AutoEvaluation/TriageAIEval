@@ -1,0 +1,16 @@
+PROMPT VERSION: icpc2_cleanup_prompt_v1.0
+
+Audit the supplied rows under the system instructions.
+
+OFFICIAL_ICPC2_CODEBOOK
+The following JSON array is the complete allowed code list for this run. Do not select a code or rubric outside this list.
+
+{{OFFICIAL_CODEBOOK_JSON}}
+
+MAPPING_ROWS
+The following JSON array contains the blinded mapping rows. It intentionally contains no true_esi or other downstream labels.
+
+{{MAPPING_ROWS_JSON}}
+
+Return exactly one JSON object matching the required schema. Return one result per mapping_row_id in the same order.
+

@@ -1,0 +1,25 @@
+{
+  "experiment": "must_not_miss_12_patient_knowledge_gpt52_20x",
+  "user_authorized_models": {"PLT": "gpt-5.2-chat", "rPLT": "gpt-5.2-chat"},
+  "cohort_size": 12,
+  "repeats_per_pipeline": 20,
+  "expected_case_runs": 480,
+  "phase8_root": "/path/to/rplt_evaluation_artifacts",
+  "raw_cases": "/path/to/experiment/inputs/cases_12.csv",
+  "raw_cases_sha256": "<sha256 of raw_cases>",
+  "model_input": "/path/to/experiment/rplt/model_input_for_tree_rPLT_12.csv",
+  "model_input_sha256": "<sha256 of model_input>",
+  "input_selection_confirmed": true,
+  "rplt_feature_route": "unchanged existing rare-case keyword rules",
+  "plt_defaults": {
+    "reasoning_effort": "medium",
+    "max_output_tokens": 1600,
+    "max_auto_turns": 16,
+    "min_question_turns": 10,
+    "target_question_turns_range": [12, 16]
+  },
+  "rplt_request_interval_seconds": 8,
+  "provider_identifiers_from_probes": {"PLT": "gpt-5.2-chat", "rPLT": "gpt-chat-latest"},
+  "quality_policy": "Retain all completed outcomes including clinical disagreements and original fallback outputs; retries only for technical incomplete runs, preserving original logs",
+  "input_timepoint": "Current ED triage; withhold objective results not documented as disclosed, clinician observations and later care; retain established history and patient-experienced symptoms"
+}

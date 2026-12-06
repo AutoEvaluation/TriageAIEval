@@ -1,0 +1,23 @@
+{
+  "experiment_id": "icpc2_resubmission_v1",
+  "cohort_size": 10030,
+  "primary_question": "Does replacing the chief-complaint representation with corrected ICPC-2 materially change ESI classification?",
+  "primary_plt_model": "gpt-5.2-chat",
+  "optional_mapping_review_model": "gpt-4o (institutional Azure OpenAI deployment)",
+  "acceptable_definition": "predicted_esi == true_esi or predicted_esi == true_esi - 1",
+  "undertriage_definition": "predicted_esi > true_esi",
+  "overtriage_definition": "predicted_esi < true_esi",
+  "random_seeds": {
+    "rplt_training": 42,
+    "paired_bootstrap": 20260710
+  },
+  "remote_dependencies": {
+    "historical_plt_predictions": "$TRIAGE_HIST_PLT_PREDICTIONS",
+    "historical_rplt_predictions": "$TRIAGE_HIST_RPLT_PREDICTIONS",
+    "baseline_rplt_matrix": "$TRIAGE_RPLT_BASE_MATRIX",
+    "baseline_kept_xu": "$TRIAGE_RPLT_BASE_KEPT_XU",
+    "feature_to_cedis_mapping": "$TRIAGE_FEATURE_CEDIS_MAP",
+    "structured_10k_matrix": "$TRIAGE_STRUCTURED_10K_MATRIX",
+    "cohort_with_cuis": "$TRIAGE_COHORT_10K_CUIS"
+  }
+}

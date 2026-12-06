@@ -40,9 +40,11 @@ TriageAIEval/
 | PLT 10,030-case direct ESI benchmark | `AutoEvaluation/code/evaluation/plt_10k_direct_esi/` |
 | rPLT 10,030-case ESI evaluation | `AutoEvaluation/code/evaluation/rplt_10k_agent_esi/` |
 | Paired PLT vs rPLT statistics | `AutoEvaluation/code/evaluation/paired_model_comparison/` |
+| ICPC-2 chief complaint sensitivity analysis (Supplementary Information A.6) | `AutoEvaluation/code/evaluation/icpc2_sensitivity/` |
 | Manuscript classification figures | `AutoEvaluation/code/evaluation/figures/` |
 | 40-vignette repeated-output stability | `AutoEvaluation/code/simulation/vignette_40_case_20x/` |
 | Rare disease stress tests | `AutoEvaluation/code/simulation/rare_cases/`, `AutoEvaluation/code/simulation/rare_disease_20x/` |
+| Must-not-miss stress test, 12 cases x 20 repeats | `AutoEvaluation/code/simulation/must_not_miss_20x/` |
 
 Aggregate manuscript-facing results are summarized in:
 
