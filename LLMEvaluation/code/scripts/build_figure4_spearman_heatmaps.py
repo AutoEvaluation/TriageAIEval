@@ -6,7 +6,6 @@ from typing import Tuple
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 from scipy.stats import spearmanr
 
 
@@ -262,6 +261,8 @@ def save_outputs(
     title: str,
     figsize: Tuple[float, float],
 ) -> None:
+    import seaborn as sns
+
     OUT_DIR.mkdir(exist_ok=True)
 
     csv_path = OUT_DIR / f"{stem}_source.csv"
@@ -348,6 +349,8 @@ def save_combined_heatmap(
     clinician_matrix: pd.DataFrame,
     nonclinician_matrix: pd.DataFrame,
 ) -> None:
+    import seaborn as sns
+
     OUT_DIR.mkdir(exist_ok=True)
 
     clinician_plot = clinician_matrix.rename(index=PRETTY_ROWS)

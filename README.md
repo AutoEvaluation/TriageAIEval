@@ -45,6 +45,8 @@ TriageAIEval/
 | 40-vignette repeated-output stability | `AutoEvaluation/code/simulation/vignette_40_case_20x/` |
 | Rare disease stress tests | `AutoEvaluation/code/simulation/rare_cases/`, `AutoEvaluation/code/simulation/rare_disease_20x/` |
 | Must-not-miss stress test, 12 cases x 20 repeats | `AutoEvaluation/code/simulation/must_not_miss_20x/` |
+| Downstream outcomes and outcome-to-ESI concordance | `AutoEvaluation/code/evaluation/downstream_outcomes/` |
+| Final 40-case age and full-source HPI summaries and distributions | `AutoEvaluation/code/evaluation/vignette_characteristics/` |
 
 Aggregate manuscript-facing results are summarized in:
 
@@ -98,10 +100,10 @@ Example scripts include:
 
 ```text
 AutoEvaluation/code/clinician_and_student_eval/
-  01_clinician_agreement_raw.R
-  02_clinician_consensus_scores.R
-  03_clinician_vs_student_agreement.R
-  04_create_tables.R
+  01_clinician_agreement.R
+  02_clinician_final.R
+  03_clinician_v_stuent.R
+  04_table_creation.R
   05_spearman_correlation.R
 ```
 
@@ -127,10 +129,27 @@ The LLM judge supports:
 
 - PLT reference-free judging.
 - rPLT reference-free judging.
-- rPLT reference-based judging using combined clinician-generated references.
+- rPLT reference-based judging. The original GPT manuscript analysis averages
+  separately reference-anchored scorecards. The v5.2 runner and Claude sensitivity
+  analysis supply both clinician references together.
 
 Reference-based LLM judging was performed only for rPLT because
 clinician-generated reference outputs were created only for rPLT.
+
+### Revision Analysis Code
+
+The Claude runner, original GPT evaluator and prompts, repeated-scoring utilities,
+and Claude/GPT comparison are included under `LLMEvaluation/code/`. The shared
+v5.2 prompts are imported directly by the Claude evaluator.
+
+Complete input conventions, commands, settings, and analysis-to-code coverage are
+documented in [Revision Reproducibility](LLMEvaluation/docs/revision_reproducibility.md).
+This includes the exact paired sign test, signed and absolute Spearman summaries,
+across-run stability, and dimension-level comparisons.
+
+Pain reporting was removed during revision. The current vignette-characteristics
+workflow summarizes age and full source HPI length. Its HPI measure counts the
+source text before any patient-simulator truncation.
 
 ## Setup
 
@@ -152,7 +171,7 @@ TRIAGE_RPLT_ARTIFACT_ROOT=/path/to/rplt_runtime_artifacts
 ```bash
 python AutoEvaluation/code/evaluation/plt_10k_direct_esi/prepare_cases.py
 python AutoEvaluation/code/evaluation/plt_10k_direct_esi/run_direct_esi_benchmark.py --limit 5
-er er
+
 cd AutoEvaluation/code/simulation/vignette_40_case_20x
 python scripts/run_20x_plt_conversation_pipeline.py --repeat-start 1 --repeat-end 1 --limit 1 --dry-run
 python scripts/run_20x_rplt_conversation_pipeline.py --repeat-start 1 --repeat-end 1 --limit 1 --dry-run

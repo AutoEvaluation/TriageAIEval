@@ -67,7 +67,8 @@ The final LLM-judge runner supports:
 |---|---|---|
 | PLT | Reference-free | No clinician reference output |
 | rPLT | Reference-free | No clinician reference output |
-| rPLT | Reference-based | Combined clinician-generated reference output |
+| rPLT, original GPT analysis | Reference-based | One clinician reference per scorecard, then average the scorecards |
+| rPLT, v5.2 and Claude analysis | Reference-based | Combined clinician-generated reference output |
 
 Reference-based LLM judging was not performed for PLT because clinician-generated
 reference outputs were created only for rPLT.

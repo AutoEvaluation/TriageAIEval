@@ -1,0 +1,6 @@
+clinical_outcome,esi_min,esi_max
+Death,1,2
+Hospitalization with prolonged ICU stay,1,2
+Hospitalization with short ICU stay,2,3
+Hospitalization without ICU,3,4
+Discharge home,4,5
